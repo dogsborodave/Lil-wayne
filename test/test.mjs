@@ -19,19 +19,19 @@ try {
   assert.equal((await fetch(B + '/')).status, 200);
   assert.equal((await fetch(B + '/admin')).status, 403);
   for (const [n, x] of Object.entries({ none: '', junk: 'a.b.c', forged: await token({}, bad), expired: await token({ exp: 1 }), otherApp: await token({ aud: ['x'] }), otherTeam: await token({ iss: 'http://x' }), algNone: await token({}, good, 'none') }))
-    assert.equal((await go('PUT', '/admin/api/posts/p1', '{}', { 'cf-access-jwt-assertion': x })).status, 401, n);
-  assert.equal((await go('PUT', '/admin/api/posts/p1', '{}', { origin: 'https://evil.example' })).status, 403);
-  assert.equal((await go('PUT', '/admin/api/users/p1', '{}')).status, 400);
+    assert.equal((await go('PUT', '/admin?api=posts/p1', '{}', { 'cf-access-jwt-assertion': x })).status, 401, n);
+  assert.equal((await go('PUT', '/admin?api=posts/p1', '{}', { origin: 'https://evil.example' })).status, 403);
+  assert.equal((await go('PUT', '/admin?api=users/p1', '{}')).status, 400);
   assert.equal((await go('GET', '/admin')).status, 200);
-  assert.equal((await go('POST', '/admin/api/photos', '<svg onload=x>')).status, 415);
+  assert.equal((await go('POST', '/admin?api=photos', '<svg onload=x>')).status, 415);
   const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2]);
-  const { id } = await (await go('POST', '/admin/api/photos', jpg)).json();
+  const { id } = await (await go('POST', '/admin?api=photos', jpg)).json();
   assert.equal((await fetch(B + '/photo/' + id)).headers.get('content-type'), 'image/jpeg');
-  assert.equal((await go('PUT', '/admin/api/adventures/a1', JSON.stringify({ title: 'T', created: 1 }))).status, 200);
-  assert.equal((await go('PUT', '/admin/api/posts/p1', JSON.stringify({ adv: 'a1', title: 'One', date: '2026-12-25', photos: [{ id, w: 3, h: 2 }, { id: '../x' }], evil: 1 }))).status, 200);
+  assert.equal((await go('PUT', '/admin?api=adventures/a1', JSON.stringify({ title: 'T', created: 1 }))).status, 200);
+  assert.equal((await go('PUT', '/admin?api=posts/p1', JSON.stringify({ adv: 'a1', title: 'One', date: '2026-12-25', photos: [{ id, w: 3, h: 2 }, { id: '../x' }], evil: 1 }))).status, 200);
   const d = await (await fetch(B + '/api/data')).json();
   assert.equal(d.posts[0].photos.length, 1); assert.equal(d.posts[0].evil, undefined);
-  await go('DELETE', '/admin/api/posts/p1'); await go('DELETE', '/admin/api/photos/' + id);
+  await go('DELETE', '/admin?api=posts/p1'); await go('DELETE', '/admin?api=photos/' + id);
   assert.equal((await (await fetch(B + '/api/data')).json()).posts.length, 0);
   assert.equal((await fetch(B + '/photo/' + id)).status, 404);
   console.log('All checks passed');

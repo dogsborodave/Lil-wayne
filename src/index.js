@@ -60,7 +60,7 @@ const clean = {
 
 async function admin(request, env, url) {
   if (request.headers.get('origin') !== url.origin) return fail('forbidden', 403);
-  const [, , , kind, id] = url.pathname.split('/'); // /admin/api/<kind>/<id>
+  const [kind, id] = url.searchParams.get('api').split('/');
   if (kind === 'photos') {
     if (request.method === 'POST') {
       if (Number(request.headers.get('content-length')) > MAX_PHOTO) return fail('too_large', 413);
@@ -109,9 +109,11 @@ export default {
       return Response.redirect(url.href, 301);
     }
     try {
+      // Writes go to /admin?api=<kind>/<id>, the same path as the page, so one Access login covers both.
       if (path === '/admin' || path.startsWith('/admin/')) {
-        if (!(await allowed(request, env))) return path.startsWith('/admin/api/') ? fail('signin', 401) : new Response('Posting is locked. Sign-in is not set up for this address yet.', { status: 403 });
-        if (path.startsWith('/admin/api/')) return await admin(request, env, url);
+        const api = path === '/admin' && url.searchParams.has('api');
+        if (!(await allowed(request, env))) return api ? fail('signin', 401) : new Response('Posting is locked. Sign-in is not set up for this address yet.', { status: 403 });
+        if (api) return await admin(request, env, url);
         const page = await env.ASSETS.fetch(new Request(url.origin + '/'));
         return new Response(page.body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-robots-tag': 'noindex' } });
       }

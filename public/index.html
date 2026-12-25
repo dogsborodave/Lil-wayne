@@ -138,10 +138,10 @@ textarea{min-height:130px;resize:vertical}
 </form></dialog>
 <dialog id="box" aria-label="Photos"><div class="bar"><span id="boxN"></span><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></div><div id="reel"></div></dialog>
 
-<script>/* storage: /api/data to read, /admin/api to write (only on the signed-in /admin page) */
+<script>/* storage: /api/data to read, /admin?api= to write (only on the signed-in /admin page) */
 window.wayne=(()=>{
  const admin=/^\/admin(\/|$)/.test(location.pathname),subs=[];let data=null;
- const call=async(method,path,body)=>{let r;try{r=await fetch('/admin/api/'+path,{method,body,redirect:'manual'})}catch(e){throw{code:'offline'}}
+ const call=async(method,path,body)=>{let r;try{r=await fetch('/admin?api='+path,{method,body,redirect:'manual'})}catch(e){throw{code:'offline'}}
   if(r.type==='opaqueredirect'||r.status===401)throw{code:'signin'};
   const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.code||'offline'};return j};
  const snap=n=>({docs:data[n].map(d=>({id:d.id,data:()=>d})),empty:!data[n].length,metadata:{fromCache:false}});
@@ -171,7 +171,7 @@ const today=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1
 const nice=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):''};
 const note=t=>{$('note').textContent=t||'';$('note').hidden=!t};
 const pics=p=>Array.isArray(p.photos)?p.photos.filter(x=>x&&typeof x.id==='string'):[];
-const why=e=>({signin:'Your sign-in has run out. Copy your story, reload the page and sign in again.',unsupported_type:'That file type can’t be used. Try a JPEG or PNG.',too_large:'That photo is too big.',rate_limited:'Too many at once. Wait a moment and try again.'})[e&&e.code]||'That didn’t work. Check your connection and try again.';
+const why=e=>({signin:'The site didn’t accept your sign-in. Copy your story, reload the page and try again.',unsupported_type:'That file type can’t be used. Try a JPEG or PNG.',too_large:'That photo is too big.',rate_limited:'Too many at once. Wait a moment and try again.'})[e&&e.code]||'That didn’t work. Check your connection and try again.';
 const drop=ids=>ids.forEach(id=>assets&&assets.delete(id).catch(()=>{}));
 const byDate=(a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(a.created||0)-(b.created||0);
 
