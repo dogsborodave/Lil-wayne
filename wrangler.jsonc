@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lil-wayne",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "wayneonaplane.com", "custom_domain": true },
+    { "pattern": "www.wayneonaplane.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  // Cloudflare creates both of these on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "lil-wayne" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "lil-wayne-photos" }],
+  // From Cloudflare Access. Posting stays locked until both are filled in. Neither is secret.
+  "vars": {
+    "ACCESS_ISSUER": "", // https://<team>.cloudflareaccess.com
+    "ACCESS_AUD": ""
+  },
+  "observability": { "enabled": true }
+}
