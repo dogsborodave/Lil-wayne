@@ -1,4 +1,4 @@
-# The Adventures of Lil Wayne
+# The Adventures of Little Wayne
 
 The site at [wayneonaplane.com](https://wayneonaplane.com): a tab per adventure, each a scrolling page of photos and short stories.
 

@@ -1,4 +1,4 @@
-// Adventures of Lil Wayne. Public pages read; everything under /admin writes.
+// Adventures of Little Wayne. Public pages read; everything under /admin writes.
 // Cloudflare Access guards /admin, and this Worker checks Access's signed token itself.
 
 const json = (data, status = 200) =>

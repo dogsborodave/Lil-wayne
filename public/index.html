@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adventures of Lil Wayne</title>
-<meta name="description" content="The photo adventures of Lil Wayne, a Christmas gag gift who won't stay in the box.">
-<meta property="og:title" content="The Adventures of Lil Wayne">
+<title>Adventures of Little Wayne</title>
+<meta name="description" content="The photo adventures of Little Wayne, a Christmas gag gift who won't stay in the box.">
+<meta property="og:title" content="The Adventures of Little Wayne">
 <meta property="og:description" content="He was unwrapped as a joke at Christmas. He has been getting into things ever since.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d81e3a' d='M3 10h26v19H3z'/%3E%3Cpath fill='%23ffd23f' d='M13 10h6v19h-6zM16 10C10 0 3 5 16 10c13-5 6-10 0 0z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@400;600;800&display=swap">
@@ -39,7 +39,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 @media(max-width:620px){header .in{grid-template-columns:1fr;gap:0}.say{padding-bottom:0}.gift{width:min(300px,84%);margin-top:-6px}}
 </style>
 <header><div class="in">
- <div class="say"><h1>The Adventures of Lil Wayne</h1>
+ <div class="say"><h1>The Adventures of Little Wayne</h1>
  <p>He was unwrapped as a joke at Christmas. He has been getting into things ever since.</p>
  <button class="go ed" id="addTop" hidden>Add a story</button></div>
  <div class="gift">
@@ -92,7 +92,7 @@ footer{background:var(--red);color:#fff;padding-block:26px;font-weight:600}
 <nav aria-label="Adventures"><div class="in"><div id="tabs" role="tablist"></div><button id="addAdv" class="ed" hidden>New adventure</button></div></nav>
 <p id="note" role="status" hidden></p>
 <main class="in" id="view" role="tabpanel" tabindex="-1"><p>Finding Wayne…</p></main>
-<footer><div class="in">Lil Wayne will return.</div></footer>
+<footer><div class="in">Little Wayne will return.</div></footer>
 
 <style>
 dialog{border:0;border-radius:20px;padding:22px;width:min(560px,100% - 20px);max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink)}
@@ -184,7 +184,7 @@ function render(){
  $('tabs').replaceChildren(...advs.map(a=>{const b=el('button',{textContent:a.title||'Untitled',onclick:()=>go(a.id)});b.setAttribute('role','tab');b.setAttribute('aria-selected',a.id===cur);b.tabIndex=a.id===cur?0:-1;return b}));
  const last=[...posts].filter(p=>pics(p).length).sort(byDate).pop();
  const c=$('cover').firstElementChild;
- if(last){const u=src(pics(last)[0].id);if(c.getAttribute('src')!==u)$('cover').replaceChildren(el('img',{src:u,alt:'Lil Wayne’s latest photo'}))}
+ if(last){const u=src(pics(last)[0].id);if(c.getAttribute('src')!==u)$('cover').replaceChildren(el('img',{src:u,alt:'Little Wayne’s latest photo'}))}
  else if(c.tagName==='IMG')$('cover').replaceChildren(el('div',{textContent:'Wayne’s next photo goes here'}));
  const v=$('view'),a=advs.find(x=>x.id===cur);
  if(!a){v.replaceChildren(el('div',{className:'empty'},el('h3',{textContent:'Wayne is still in the box'}),el('p',{textContent:assets?'Start his first adventure, then add photos and a story to it.':'No adventures have been posted yet.'}),assets?el('button',{className:'go',textContent:'Start an adventure',onclick:()=>openAdv()}):null));return}
@@ -196,7 +196,7 @@ function render(){
 }
 function card(p){
  const ph=pics(p),box=el('div',{className:'pics'},...ph.map((x,i)=>{
-  const r=x.w>0&&x.h>0?x.w/x.h:1,im=el('img',{src:src(x.id),loading:'lazy',alt:(p.title||'Lil Wayne')+(ph.length>1?', photo '+(i+1):'')});
+  const r=x.w>0&&x.h>0?x.w/x.h:1,im=el('img',{src:src(x.id),loading:'lazy',alt:(p.title||'Little Wayne')+(ph.length>1?', photo '+(i+1):'')});
   if(x.w>0&&x.h>0){im.width=x.w;im.height=x.h}
   const b=el('button',{type:'button',onclick:()=>show(p,i)},im);b.setAttribute('aria-label','Enlarge photo '+(i+1));
   if(ph.length===1)b.className='one';else{b.style.flex=`${r} 1 ${Math.round(r*190)}px`;b.style.maxWidth=Math.round(r*480)+'px'}
@@ -213,7 +213,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&ad
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||!advs?.length)return;e.preventDefault();go(advs[(advs.findIndex(a=>a.id===cur)+d+advs.length)%advs.length].id);$('tabs').querySelector('[aria-selected=true]').focus()};
 
 /* photo viewer */
-function show(p,i){const ph=pics(p);$('reel').replaceChildren(...ph.map((x,n)=>el('div',{},el('img',{src:src(x.id),alt:(p.title||'Lil Wayne')+', photo '+(n+1)}))));
+function show(p,i){const ph=pics(p);$('reel').replaceChildren(...ph.map((x,n)=>el('div',{},el('img',{src:src(x.id),alt:(p.title||'Little Wayne')+', photo '+(n+1)}))));
  $('box').showModal();$('prev').hidden=$('next').hidden=ph.length<2;$('reel').scrollLeft=i*$('reel').clientWidth;count()}
 const at=()=>Math.round($('reel').scrollLeft/($('reel').clientWidth||1));
 const count=()=>{const n=$('reel').children.length;$('boxN').textContent=n>1?`${at()+1} of ${n}`:''};
