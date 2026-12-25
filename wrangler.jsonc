@@ -15,8 +15,8 @@
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "lil-wayne-photos" }],
   // From Cloudflare Access. Posting stays locked until both are filled in. Neither is secret.
   "vars": {
-    "ACCESS_ISSUER": "", // https://<team>.cloudflareaccess.com
-    "ACCESS_AUD": ""
+    "ACCESS_ISSUER": "https://curly-dew-fa48.cloudflareaccess.com",
+    "ACCESS_AUD": "8e963112b6cac0aebf25d06700ab6ef3a2ab52af1e296d3ec6b5a6bb3defee4a"
   },
   "observability": { "enabled": true }
 }
